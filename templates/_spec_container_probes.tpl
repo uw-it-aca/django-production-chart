@@ -17,7 +17,7 @@ exec:
 timeoutSeconds: {{ .timeoutSeconds | default 10 }}
 {{- end }}
 initialDelaySeconds: {{ .initialDelay | default 5 }}
-periodSeconds: {{ .period | default 5 }}
+periodSeconds: {{ .period | default 30 }}
 {{- end -}}
 
 {{ define "django-production-chart.specContainerProbes" -}}
