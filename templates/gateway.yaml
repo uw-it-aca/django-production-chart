@@ -156,11 +156,10 @@ spec:
     - {{ $hostname }}
   rules:
     - matches:
-{{- $defaultPaths := list (dict "type" "PathPrefix" "value" "/") -}}
-{{- range $index, $item := (default $defaultPaths $.Values.gateway.paths) }}
+{{- range (default (list "/") $.Values.gateway.paths) }}
         - path:
-            type: {{ default "PathPrefix" $item.type }}
-            value: {{ $item.value }}
+            type: PathPrefix
+            value: {{ . }}
 {{- end }}
       backendRefs:
         - name: {{ $.Values.releaseIdentifier }}
