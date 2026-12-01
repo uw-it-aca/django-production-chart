@@ -400,7 +400,11 @@ gateway:
   # the http-to-https redirect is limited to the same paths, so it does
   # not capture other apps' traffic on a shared listener.
 #  paths:
-#    - /api
+#    - type: Exact
+#      value: /metrics
+#    - type: RegularExpression
+#      value: ^/v[0-9]+/.*
+#    - value: /api  If 'type' is omitted, default type is "PathPrefix"
   # optionally add rate limiting
 #  rateLimit:
 #    tokens: 750
