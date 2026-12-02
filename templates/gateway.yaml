@@ -119,7 +119,6 @@ spec:
   hostnames:
     - {{ $hostname }}
   rules:
-{{- if $.Values.gateway.paths }}
     - matches:
 {{- $defaultPaths := list (dict "type" "PathPrefix" "value" "/") -}}
 {{- range (default $defaultPaths $.Values.gateway.paths) }}
@@ -128,9 +127,6 @@ spec:
             value: {{ .value }}
 {{- end }}
       filters:
-{{- else }}
-    - filters:
-{{- end }}
         - type: RequestRedirect
           requestRedirect:
             scheme: https
