@@ -121,10 +121,11 @@ spec:
   rules:
 {{- if $.Values.gateway.paths }}
     - matches:
-{{- range $.Values.gateway.paths }}
+{{- $defaultPaths := list (dict "type" "PathPrefix" "value" "/") -}}
+{{- range (default $defaultPaths $.Values.gateway.paths) }}
         - path:
-            type: PathPrefix
-            value: {{ . }}
+            type: {{ default "PathPrefix" .type }}
+            value: {{ .value }}
 {{- end }}
       filters:
 {{- else }}
