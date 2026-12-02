@@ -119,17 +119,14 @@ spec:
   hostnames:
     - {{ $hostname }}
   rules:
-{{- if $.Values.gateway.paths }}
     - matches:
-{{- range $.Values.gateway.paths }}
+{{- $defaultPaths := list (dict "type" "PathPrefix" "value" "/") -}}
+{{- range (default $defaultPaths $.Values.gateway.paths) }}
         - path:
-            type: PathPrefix
-            value: {{ . }}
+            type: {{ default "PathPrefix" .type }}
+            value: {{ .value }}
 {{- end }}
       filters:
-{{- else }}
-    - filters:
-{{- end }}
         - type: RequestRedirect
           requestRedirect:
             scheme: https
@@ -156,10 +153,11 @@ spec:
     - {{ $hostname }}
   rules:
     - matches:
-{{- range (default (list "/") $.Values.gateway.paths) }}
+{{- $defaultPaths := list (dict "type" "PathPrefix" "value" "/") -}}
+{{- range (default $defaultPaths $.Values.gateway.paths) }}
         - path:
-            type: PathPrefix
-            value: {{ . }}
+            type: {{ default "PathPrefix" .type }}
+            value: {{ .value }}
 {{- end }}
       backendRefs:
         - name: {{ $.Values.releaseIdentifier }}
